@@ -1,15 +1,15 @@
-# FoldVec 加密发行快照（v0.1.1）
+# FoldVec 加密发行快照（v0.1.2）
 
 **FoldVec（折维方阵 / UKA core）：experimental, additive, non-authoritative fuzzy-math SDK。**
 
-本仓库只发布**加密源码包**。归档使用 AES-256-GCM + PBKDF2-SHA256；密码保存在本机 `C:\Users\jouly\Documents\FoldVec-archive-password.txt`，不在仓库中。
+本仓库发布加密源码包。请通过原授权渠道取得发行口令。
 
-## 本次更新（v0.1.1）
+## 本次更新（v0.1.2）
 
-1. `/eval-case` 不再把“计算成功”误报为“验证通过”：无 oracle 时返回 `verification_summary.status=not_verified_no_oracle`、`all_declared_checks_pass=null`。
-2. 统一输入/拒绝契约：fuzzy 值域 `[0,1]`，约束字段缺失、未知算子、spec-only 候选均返回结构化错误。
-3. SDK / CLI / HTTP 统一输出 `execution_status`、`verification_summary`、`credibility`（含分数、因子、公式、参考表）。
-4. 新增开发 holdout 风格有限检查（明确 `development_only_not_blind`），修复 README / SDK 文档中文损坏与不可运行示例。
+- 只核对执行状态时，返回「部分验证 · 数值未验证」。可信度由实际通过和失败的检查项推导。
+- 同一线性案例只核对状态得 0.685，状态和数值都核对通过得 0.860。缺失的输出字段无法通过显式空值检查。
+- `pilot` 和 `evaluate_case` 共用候选校验。仅有规格的候选返回 `spec_only`，批量选择在执行前校验。
+- 完整 SDK 文档位于解包目录中的 `docs/SDK.md`。详见 [发行说明](CHANGELOG.md)。
 
 ## 可信度代数
 
@@ -20,6 +20,8 @@ C = clamp01(0.35*E + 0.35*V + 0.20*S + 0.10*K - P)
 | 场景 | C | 等级 |
 |---|---:|---|
 | 计算成功但无 oracle（单案例） | 0.5575 | low |
+| 只核对状态通过（单案例） | 0.685 | medium |
+| 状态和数值均通过（单案例） | 0.860 | medium（scope-capped） |
 | 计算成功但无 oracle（开发子集） | 0.5775 | low |
 | 开发子集 oracle 全通过 | 0.88 | medium（scope-capped） |
 | 开发子集 oracle 失败 | 0.53 | low |

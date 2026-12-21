@@ -1,5 +1,5 @@
-﻿FoldVec MENU (UKA core / experimental / non-authoritative)
-cases=318 mechanisms=60 domains=8 adapters=6/8
+FoldVec MENU (UKA core / experimental / non-authoritative)
+cases=318 mechanisms=60 domains=8 adapters=6/8 spec_only=2
 boundaries: ready_for_blind_test=false ready_for_scoring=false complete_candidate_interpreters=0
 
 DOMAINS (select one with --domain or SDK pilot(mechanisms=[...]))
@@ -73,20 +73,22 @@ DOMAINS (select one with --domain or SDK pilot(mechanisms=[...]))
   - compose_diffusion_growth (cases=4, support=none)
 
 CANDIDATES (select one with --candidate or SDK candidate_ids=[...])
-- CA.relation-v0 [specification_only] cases=44 mechanisms=6
+- CA.relation-v0 [subset_adapter/specification_only] cases=44 mechanisms=6
   mechanisms: graph_metrics, identity_lineage, interval_relation, noncommutative_product, pair_compose, topology_glue
-- CA.transformation-v0 [specification_only] cases=52 mechanisms=11
+- CA.transformation-v0 [subset_adapter/specification_only] cases=52 mechanisms=11
   mechanisms: accumulate_decay, adaptation_rule, body_frame, compose_coupled_invariants, compose_feedback_threshold, continuous_dynamics, diffusion_gradient, discrete_dynamics, feedback_homeostasis, linear_map, trajectory
-- CA.constraint-v0 [specification_only] cases=24 mechanisms=4
+- CA.constraint-v0 [subset_adapter/specification_only] cases=24 mechanisms=4
   mechanisms: constraint_filter, deontic_conflict, fuzzy_sequence_similarity, nonclassical_logic
-- CA.generative-v0 [specification_only] cases=0 mechanisms=0
-- CA.process-v0 [specification_only] cases=32 mechanisms=5
+- CA.generative-v0 [spec_only/specification_only] cases=0 mechanisms=0
+  spec_only: no executable adapter; pilot/eval-case returns a structured blocked error
+- CA.process-v0 [subset_adapter/specification_only] cases=32 mechanisms=5
   mechanisms: coarse_grain, game_payoff, occlusion_viewpoint, sequence_align, thermo_entropy
-- CA.information-v0 [specification_only] cases=21 mechanisms=3
+- CA.information-v0 [subset_adapter/specification_only] cases=21 mechanisms=3
   mechanisms: code_transform, prob_update, resource_ledger
-- CA.coupling-v0 [specification_only] cases=32 mechanisms=8
+- CA.coupling-v0 [subset_adapter/specification_only] cases=32 mechanisms=8
   mechanisms: aesthetic_tension, contact_force, ecology_cycle, growth_rule, imagination_compose, immune_binding, institutional_rule, music_phase
-- CA.hybrid-v0 [specification_only] cases=0 mechanisms=0
+- CA.hybrid-v0 [spec_only/specification_only] cases=0 mechanisms=0
+  spec_only: no executable adapter; pilot/eval-case returns a structured blocked error
 
 Examples:
   python -m uka -menu
